@@ -172,6 +172,10 @@ section+section{margin-top:52px}
 .year{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding-block:18px;border-top:1px solid var(--line)}
 .year>.y{font-family:var(--f-display);font-size:1.6rem;color:var(--strait);font-variant-numeric:tabular-nums;line-height:1.2;position:sticky;top:16px;align-self:start}
 .items{display:flex;flex-direction:column;gap:16px;min-width:0}
+.pub-kapakli{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start}
+.pub-k img{width:100%;height:auto;display:block;border-radius:3px;box-shadow:0 8px 20px -8px rgba(20,35,43,.45);transition:transform .25s}
+.pub-k:hover img{transform:translateY(-3px)}
+.pub-pdf{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:999px;background:var(--mustard);color:#fff;font-family:var(--f-mono);font-size:.8rem;text-decoration:none}
 .pub{min-width:0}
 .pub .kind{font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mustard)}
 .pub .t{font-weight:600;line-height:1.4;margin:2px 0}
@@ -619,7 +623,7 @@ const P=[
 [2025,"book","Şahin, M.","Uluslararası Ekonomik Kuruluşların Küreselleşme Sürecindeki Rolü","Holistence Publications, ISBN 978-625-5626-25-7","10.55094/holistence.154"],
 [2025,"book","Şahin, M.","Medya Ekonomisi: İktisatçı Olmayanlar İçin Bir Rehber","Holistence Publications, 142 s., ISBN 978-625-5626-10-3","10.55094/holistence.52"],
 [2025,"book","Şahin, M.","Enerji Kaynakları, Yatırımı ve Yönetimi: Soru ve Yanıtlarla Uygulamalı Bir Rehber","Holistence Publications, 193 s., ISBN 978-625-5626-11-0","10.55094/holistence.50"],
-[2024,"report","Şahin, M., Uysal Şahin, Ö. (Yay. haz.)","Çanakkale Mahalle Yaşam Kalitesi","Çanakkale Kent Konseyi Yayınları: 49, 94 s., ISBN 978-625-94790-3-3","https://www.canakkalekentkonseyi.org/canakkale-mahalle-yasam-kalitesi/"],
+[2024,"report","Şahin, M., Uysal Şahin, Ö. (Yay. haz.)","Çanakkale Mahalle Yaşam Kalitesi","Çanakkale Kent Konseyi Yayınları: 49, 94 s., ISBN 978-625-94790-3-3","https://www.canakkalekentkonseyi.org/canakkale-mahalle-yasam-kalitesi/","img/mahalle-yasam-kalitesi.webp","dosya/canakkale-mahalle-yasam-kalitesi.pdf"],
 [2022,"book","Uysal Şahin, Ö., Şahin, M., Yaşar, C., Hamarat, B.","Holistence Academy Üniversite İzleme ve Değerlendirme Sıralaması - 2019","Holistence Publications, 86 s., ISBN 978-625-6942-01-1","10.55094/holistence.284"],
 [2022,"book","Şahin, M.","Koronakomik","Holistence Publications, ISBN 978-625-8048-13-1","10.55094/holistence.283"],
 [2008,"book","Şahin, M., Uysal, Ö.","Kamu Ekonomisi Perspektifinden Kamu Özel Sektör Ortaklıkları","Ekin Yayınevi, 188 s."],
@@ -673,7 +677,7 @@ const P=[
 [2006,"project","Şahin, M.","Üniversite Öğrencilerinin Sivil Toplum Algılamalarındaki Farklılıklar: Çanakkale Onsekiz Mart Üniversitesi'nde Bir Araştırma","ÇOMÜ BAP, 2006–2008, tamamlandı"],
 [2005,"project","Şahin, M., Esen, E.","Yapısal Uyum Sürecinde Türkiye'de Kamu Gelir-Gider Kompozisyonundaki Değişiklikler","ÇOMÜ BAP, 2005–2007, tamamlandı"],
 [2005,"project","Görkem, H., Şahin, M.","Kamu Hizmetlerinin Özelleştirilmesi Kapsamında Cezaevi Hizmetlerinin Özelleştirilmesi ve Türkiye'de Uygulanabilirliği","ÇOMÜ BAP, 2005–2007, tamamlandı"]
-].map(([y,k,a,t,v,d])=>({y,k,a,t,v,d}));
+].map(([y,k,a,t,v,d,img,pdf])=>({y,k,a,t,v,d,img,pdf}));
 
 /* Editörlüğünü yaptığı kitaplar */
 const ED=[
@@ -706,7 +710,7 @@ const T=()=>I[L];
 const projEN=v=>L==="tr"?v:v.replace("Kamu kurumu destekli","Public agency funded").replace("ÇOMÜ BAP","ÇOMÜ Scientific Research Projects Unit (BAP)").replace("tamamlandı","completed");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const link=x=>x.d&&/^https?:/.test(x.d)?`<a class="lk" href="${x.d}">${x.d.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")}</a>`:x.d?`<a class="lk" href="https://doi.org/${x.d}">doi.org/${x.d}</a>`:`<a class="lk" href="https://scholar.google.com/scholar?q=${encodeURIComponent('"'+x.t+'"')}">${T().link}</a>`;
-const pubHTML=p=>`<div class="pub"><div class="kind">${T().ks[p.k]}</div><div class="t">${esc(p.t)}</div><div class="cite">${esc(p.a)} (${p.y}). ${esc(p.k==="project"?projEN(p.v):p.v)}. ${p.k==="project"?"":link(p)}</div></div>`;
+const pubHTML=p=>{const temel=(`<div class="pub"><div class="kind">${T().ks[p.k]}</div><div class="t">${esc(p.t)}</div><div class="cite">${esc(p.a)} (${p.y}). ${esc(p.k==="project"?projEN(p.v):p.v)}. ${p.k==="project"?"":link(p)}</div></div>`);if(!p.img&&!p.pdf)return temel;const kapak=p.img?`<a class="pub-k" href="${p.pdf||p.img}" target="_blank" rel="noopener"><img src="${p.img}" alt="" loading="lazy"></a>`:"";const ind=p.pdf?`<a class="pub-pdf" href="${p.pdf}" target="_blank" rel="noopener">${L==="en"?"Read the full report (PDF, 13 MB) →":"Raporun tamamını oku (PDF, 13 MB) →"}</a>`:"";return `<div class="pub-kapakli">${kapak}<div>${temel}${ind}</div></div>`;};
 const byYear=(a,b)=>b.y-a.y||a.t.localeCompare(b.t,"tr");
 const pubsOnly=P.filter(p=>p.k!=="project");
 
