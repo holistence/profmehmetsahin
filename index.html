@@ -322,7 +322,7 @@ nav.menu a[aria-current="page"]{background:var(--mustard);color:#0b3944}
       <section><div class="stats" id="stats"></div></section>
 
       <section class="kitaplik">
-        <p class="eyebrow" data-en="Books · 2007–2026">Kitaplar · 2007–2026</p>
+        <p class="eyebrow" data-en="15 books · 2 in production · 2007–2026">15 kitap · 2&#x27;si yayın sürecinde · 2007–2026</p>
         <h2 data-en="My books">Kitaplarım</h2>
         <p class="kipucu" data-en="Tap a spine to take the book off the shelf; tap the cover for details.">Bir kitabın sırtına dokunun, raftan çıkıp açılsın. Kapağa dokununca ayrıntılar gelir.</p>
         <div class="kraf"><div class="kdizi" role="group" aria-label="Kitaplar">
@@ -671,7 +671,7 @@ document.getElementById("nPubs").textContent=P.length;
 document.getElementById("nEd").textContent=ED.length+2;
 
 /* Sayaçlar */
-const S=[P.filter(p=>p.k==="article").length,P.filter(p=>p.k==="book").length,P.filter(p=>p.k==="chapter").length,610,12];
+const S=[P.filter(p=>p.k==="article").length,P.filter(p=>p.k==="book"&&!/yayın sürecinde/.test(p.v||"")).length,P.filter(p=>p.k==="chapter").length,610,12];
 document.getElementById("stats").innerHTML=S.map((n,i)=>`<div><b data-n="${n}">${n}</b><span>${T().stats[i]}</span></div>`).join("")+`<div class="src">${T().src}</div>`;
 renderCourses();
 }
