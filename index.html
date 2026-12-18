@@ -183,6 +183,7 @@ section+section{margin-top:52px}
 .pub-pdf{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:999px;background:var(--mustard);color:#fff;font-family:var(--f-mono);font-size:.8rem;text-decoration:none}
 .pub{min-width:0}
 .pub .kind{font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mustard)}
+.pub .ix{display:inline-block;margin-left:8px;padding:1px 7px;border:1.5px solid var(--strait);border-radius:4px;color:var(--strait);font-weight:700;letter-spacing:.06em;vertical-align:1px}
 .pub .t{font-weight:600;line-height:1.4;margin:2px 0}
 .pub .cite{color:var(--muted);font-size:.9rem}
 .pub .lk{font-family:var(--f-mono);font-size:.76rem;word-break:break-all;margin-left:4px}
@@ -677,6 +678,9 @@ const P=[
 [2005,"project","Şahin, M., Esen, E.","Yapısal Uyum Sürecinde Türkiye'de Kamu Gelir-Gider Kompozisyonundaki Değişiklikler","ÇOMÜ BAP, 2005–2007, tamamlandı"],
 [2005,"project","Görkem, H., Şahin, M.","Kamu Hizmetlerinin Özelleştirilmesi Kapsamında Cezaevi Hizmetlerinin Özelleştirilmesi ve Türkiye'de Uygulanabilirliği","ÇOMÜ BAP, 2005–2007, tamamlandı"]
 ].map(([y,k,a,t,v,d,img,pdf])=>({y,k,a,t,v,d,img,pdf}));
+/* Tarandığı indeksler: başlık → rozetler */
+const IDX={"The Interplay Between Technological Innovation and Human Capital Development in Driving Industrial Productivity and Competitiveness in Türkiye":["SSCI","Scopus"],"Does Currency Denomination Reverse the Ageing–Growth Relationship?":["SSCI","Scopus"]};
+P.forEach(p=>{if(IDX[p.t])p.ix=IDX[p.t];});
 
 /* Editörlüğünü yaptığı kitaplar */
 const ED=[
@@ -709,8 +713,8 @@ const T=()=>I[L];
 const projEN=v=>L==="tr"?v:v.replace("Kamu kurumu destekli","Public agency funded").replace("ÇOMÜ BAP","ÇOMÜ Scientific Research Projects Unit (BAP)").replace("tamamlandı","completed");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const link=x=>x.d&&/^https?:/.test(x.d)?`<a class="lk" href="${x.d}">${x.d.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")}</a>`:x.d?`<a class="lk" href="https://doi.org/${x.d}">doi.org/${x.d}</a>`:`<a class="lk" href="https://scholar.google.com/scholar?q=${encodeURIComponent('"'+x.t+'"')}">${T().link}</a>`;
-const pubHTML=p=>{const temel=(`<div class="pub"><div class="kind">${T().ks[p.k]}</div><div class="t">${esc(p.t)}</div><div class="cite">${esc(p.a)} (${p.y}). ${esc(p.k==="project"?projEN(p.v):p.v)}. ${p.k==="project"?"":link(p)}</div></div>`);if(!p.img&&!p.pdf)return temel;const kapak=p.img?`<a class="pub-k" href="${p.pdf||p.img}" target="_blank" rel="noopener"><img src="${p.img}" alt="" loading="lazy"></a>`:"";const ind=p.pdf?`<a class="pub-pdf" href="${p.pdf}" target="_blank" rel="noopener">${L==="en"?"Read the full report (PDF, 13 MB) →":"Raporun tamamını oku (PDF, 13 MB) →"}</a>`:"";return `<div class="pub-kapakli">${kapak}<div>${temel}${ind}</div></div>`;};
-const byYear=(a,b)=>b.y-a.y||a.t.localeCompare(b.t,"tr");
+const pubHTML=p=>{const temel=(`<div class="pub"><div class="kind">${T().ks[p.k]}${(p.ix||[]).map(i=>`<span class="ix">${i}</span>`).join("")}</div><div class="t">${esc(p.t)}</div><div class="cite">${esc(p.a)} (${p.y}). ${esc(p.k==="project"?projEN(p.v):p.v)}. ${p.k==="project"?"":link(p)}</div></div>`);if(!p.img&&!p.pdf)return temel;const kapak=p.img?`<a class="pub-k" href="${p.pdf||p.img}" target="_blank" rel="noopener"><img src="${p.img}" alt="" loading="lazy"></a>`:"";const ind=p.pdf?`<a class="pub-pdf" href="${p.pdf}" target="_blank" rel="noopener">${L==="en"?"Read the full report (PDF, 13 MB) →":"Raporun tamamını oku (PDF, 13 MB) →"}</a>`:"";return `<div class="pub-kapakli">${kapak}<div>${temel}${ind}</div></div>`;};
+const byYear=(a,b)=>b.y-a.y||(b.ix?1:0)-(a.ix?1:0)||a.t.localeCompare(b.t,"tr");
 const pubsOnly=P.filter(p=>p.k!=="project");
 
 let kind="all",q="";
